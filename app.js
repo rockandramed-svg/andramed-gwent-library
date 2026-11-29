@@ -1,21 +1,21 @@
 const factionData = [
   {name:"Скеллиге", key:"skellige", abilities:[
-    ["Боевой транс","01-boevoy-trans.png"],["Натиск","02-natisk.png"],["Безрассудная ярость","03-bezrassudnaya-yarost.png"],["Гнев моря","04-gnev-morya.png"],["Ярость отцеубийцы","05-yarost-otczeubiycy.png"],["Медвежий ритуал","06-medvezhiy-ritual.png"],["Пламя славы","07-plamya-slavy.png"]
+    ["Боевой транс","01-boevoy-trans.webp"],["Натиск","02-natisk.webp"],["Безрассудная ярость","03-bezrassudnaya-yarost.webp"],["Гнев моря","04-gnev-morya.webp"],["Ярость отцеубийцы","05-yarost-otczeubiycy.webp"],["Медвежий ритуал","06-medvezhiy-ritual.webp"],["Пламя славы","07-plamya-slavy.webp"]
   ]},
   {name:"Скоя'таэли", key:"scoiatael", abilities:[
-    ["Дар природы","01-dar-prirody.png"],["Точный удар","02-tochnyy-udar.png"],["Партизанская тактика","03-partizanskaya-taktika.png"],["Бодрость","04-bodrost.png"],["Засада ловчих","05-zasada-lovchikh.png"],["Стремление к гармонии","06-stremlenie-k-garmonii.png"],["Махакамская кузня","07-mahakamskaya-kuznya.png"]
+    ["Дар природы","01-dar-prirody.webp"],["Точный удар","02-tochnyy-udar.webp"],["Партизанская тактика","03-partizanskaya-taktika.webp"],["Бодрость","04-bodrost.webp"],["Засада ловчих","05-zasada-lovchikh.webp"],["Стремление к гармонии","06-stremlenie-k-garmonii.webp"],["Махакамская кузня","07-mahakamskaya-kuznya.webp"]
   ]},
   {name:"Чудовища", key:"monsters", abilities:[
-    ["Панцирь","01-pantsir.png"],["Сила природы","02-sila-prirody.png"],["Белый хлад","03-belyy-hlad.png"],["Стая главоглазов","04-staya-glavoglazov.png"],["Плоты Ийсгита","05-ploty-iysgita.png"],["Запах крови","06-zapah-krovi.png"],["Неутолимый голод","07-neutolimy-golod.png"]
+    ["Панцирь","01-pantsir.webp"],["Сила природы","02-sila-prirody.webp"],["Белый хлад","03-belyy-hlad.webp"],["Стая главоглазов","04-staya-glavoglazov.webp"],["Плоты Ийсгита","05-ploty-iysgita.webp"],["Запах крови","06-zapah-krovi.webp"],["Неутолимый голод","07-neutolimy-golod.webp"]
   ]},
   {name:"Королевства Севера", key:"northern-realms", abilities:[
-    ["Побуждение к действию","01-pobuzhdenie-k-deystviyu.png"],["Мобилизация","02-mobilizatsiya.png"],["Стена щитов","03-stena-shchitov.png"],["Королевское вдохновение","04-korolevskoe-vdohnovenie.png"],["Накопление","05-nakoplenie.png"],["Маневр","06-manevr.png"],["Ополчение","07-opolchenie.png"]
+    ["Побуждение к действию","01-pobuzhdenie-k-deystviyu.webp"],["Мобилизация","02-mobilizatsiya.webp"],["Стена щитов","03-stena-shchitov.webp"],["Королевское вдохновение","04-korolevskoe-vdohnovenie.webp"],["Накопление","05-nakoplenie.webp"],["Маневр","06-manevr.webp"],["Ополчение","07-opolchenie.webp"]
   ]},
   {name:"Нильфгаард", key:"nilfgaard", abilities:[
-    ["Заточение","01-zatochenie.png"],["Имперское построение","02-imperskoe-postroenie.png"],["Тактическое решение","03-takticheskoe-reshenie.png"],["Туссентское гостеприимство","04-tussentskoe-gostepriimstvo.png"],["Порабощение","05-poraboshchenie.png"],["Двойная игра","06-dvoynaya-igra.png"],["Самозванец","07-samozvanets.png"]
+    ["Заточение","01-zatochenie.webp"],["Имперское построение","02-imperskoe-postroenie.webp"],["Тактическое решение","03-takticheskoe-reshenie.webp"],["Туссентское гостеприимство","04-tussentskoe-gostepriimstvo.webp"],["Порабощение","05-poraboshchenie.webp"],["Двойная игра","06-dvoynaya-igra.webp"],["Самозванец","07-samozvanets.webp"]
   ]},
   {name:"Синдикат", key:"syndicate", abilities:[
-    ["Богатей","01-bogatey.png"],["Кровавые деньги","02-krovavye-dengi.png"],["Теневая прибыль","03-tenevaya-pribyl.png"],["Священное братство","04-svyashchennoe-bratstvo.png"],["Джекпот","05-dzhekpot.png"],["Пиратская бухта","06-piratskaya-buhta.png"],["Тайник","07-taynik.png"]
+    ["Богатей","01-bogatey.webp"],["Кровавые деньги","02-krovavye-dengi.webp"],["Теневая прибыль","03-tenevaya-pribyl.webp"],["Священное братство","04-svyashchennoe-bratstvo.webp"],["Джекпот","05-dzhekpot.webp"],["Пиратская бухта","06-piratskaya-buhta.webp"],["Тайник","07-taynik.webp"]
   ]}
 ];
 
@@ -379,12 +379,12 @@ function render(){
     factionIcon.className = "deck-identity-icon deck-faction-icon";
     factionIcon.alt = deck.faction;
     const factionFiles = {
-      "Скеллиге":"01-skellige.png",
-      "Скоя'таэли":"02-scoiatael.png",
-      "Чудовища":"03-monsters.png",
-      "Королевства Севера":"04-northern-realms.png",
-      "Нильфгаард":"05-nilfgaard.png",
-      "Синдикат":"06-syndicate.png"
+      "Скеллиге":"01-skellige.webp",
+      "Скоя'таэли":"02-scoiatael.webp",
+      "Чудовища":"03-monsters.webp",
+      "Королевства Севера":"04-northern-realms.webp",
+      "Нильфгаард":"05-nilfgaard.webp",
+      "Синдикат":"06-syndicate.webp"
     };
     factionIcon.src = `assets/factions/${factionFiles[deck.faction]}`;
 
