@@ -754,7 +754,7 @@ h1{margin:0;color:#ffd66d!important;font-size:clamp(30px,4vw,48px);line-height:1
   .section-heading .platform-links>a{width:100%;min-width:0;height:48px;min-height:0;flex:initial}
   .section-heading .platform-links>a img{width:100%;height:44px;min-width:0;flex:initial;object-fit:contain}
   .section-heading .platform-links .nav-title{display:none}
-  .faction-filter .filter-count.badge,.ability-filter .filter-count.badge{top:4px;left:4px;right:auto;bottom:auto;width:21px;height:21px;font-size:12px}
+  .faction-filter .filter-count.badge,.ability-filter .filter-count.badge{top:4px;left:4px;right:auto;bottom:auto;width:14px;height:14px;font-size:8px}
   .ability-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
   .ability-filter{height:82px;min-height:82px;padding:5px;justify-content:center}
   .ability-filter>span{display:none}
