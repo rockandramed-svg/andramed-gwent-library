@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a17">
+  <meta name="description" content="АНдрамеД — библиотека колод Gwent. Фильтры по фракциям и способностям, поиск и сортировка.">
+  <title>АНдрамеД — Библиотека колод Gwent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <img class="hero-banner" src="assets/banner/site-banner.png" alt="АНдрамеД — библиотека колод" fetchpriority="high">
+
+  </header>
+
+  <main class="content-panel" id="library">
+    <span id="deck-count" hidden>0</span><span id="found-count" hidden>0</span>
+    <div class="section-heading">
+      <nav class="platform-links" aria-label="Площадки АНдрамеД">
+        <a href="https://www.youtube.com/channel/UC8TrfttDVHI1FSndZmCXyrg" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/platforms/nav-youtube.png" alt="YouTube"></a>
+        <a href="https://www.twitch.tv/andramed_twitch" target="_blank" rel="noopener" aria-label="Twitch"><img src="assets/platforms/nav-twitch.png" alt="Twitch"></a>
+        <a href="https://live.vkvideo.ru/andramed" target="_blank" rel="noopener" aria-label="VK Видео Live"><img src="assets/platforms/nav-vk-video-live.png" alt="VK Видео Live"></a>
+        <a href="https://t.me/+U12ES9B_2FswZGRi" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/platforms/nav-telegram.png" alt="Telegram"></a>
+        <a href="https://boosty.to/andramed" target="_blank" rel="noopener" aria-label="Boosty"><img src="assets/platforms/nav-boosty.png" alt="Boosty"></a>
+        <a href="https://donatty.com/andramed" target="_blank" rel="noopener" aria-label="Donatty"><img src="assets/platforms/nav-donatty.png" alt="Donatty"></a>
+              <span class="nav-title"><img src="assets/branding/my-decks-title.png" alt="Мои Колоды"></span>
+      </nav>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Поиск колоды…" autocomplete="off">
+      </label>
+    </div>
+
+    <section class="filters" aria-label="Фильтры колод">
+      <div class="faction-grid" id="faction-filters">
+        <button class="faction-filter selected" data-faction="all">
+          <img src="assets/factions/00-all-decks.png" alt=""><span>Все колоды</span><b class="filter-count badge" data-count-faction="all">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Скеллиге">
+          <img src="assets/factions/01-skellige.png" alt=""><span>Скеллиге</span><b class="filter-count badge" data-count-faction="Скеллиге">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Скоя'таэли">
+          <img src="assets/factions/02-scoiatael.png" alt=""><span>Скоя'таэли</span><b class="filter-count badge" data-count-faction="Скоя'таэли">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Чудовища">
+          <img src="assets/factions/03-monsters.png" alt=""><span>Чудовища</span><b class="filter-count badge" data-count-faction="Чудовища">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Королевства Севера">
+          <img src="assets/factions/04-northern-realms.png" alt=""><span>Королевства Севера</span><b class="filter-count badge" data-count-faction="Королевства Севера">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Нильфгаард">
+          <img src="assets/factions/05-nilfgaard.png" alt=""><span>Нильфгаард</span><b class="filter-count badge" data-count-faction="Нильфгаард">0</b>
+        </button>
+        <button class="faction-filter" data-faction="Синдикат">
+          <img src="assets/factions/06-syndicate.png" alt=""><span>Синдикат</span><b class="filter-count badge" data-count-faction="Синдикат">0</b>
+        </button>
+      </div>
+      <div class="ability-section">
+        <div class="ability-filters" id="ability-filters">
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <label>Сортировка:
+        <select id="sort">
+          <option value="newest">По дате изменения</option>
+          <option value="name">По названию</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="deck-list" id="deck-list" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <h2>Библиотека пока пуста</h2>
+        <p>Колоды скоро появятся, а пока вы можете выбрать другую абилку либо же фракцию</p>
+      </div>
+    </section>
+    <footer class="site-footer" id="about">
+      <p>АНдрамеД · Библиотека колод Gwent</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

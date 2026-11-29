@@ -1,0 +1,6 @@
+assets/banner/site-banner.png - утверждённый баннер
+assets/backgrounds/main-content-background.png - предоставленный пользователем фон основного блока
+assets/platforms/01-youtube.png ... 06-vk-video-live.png - точные кнопки из последнего архива пользователя
+assets/fonts/gwent_extrabold.ttf - предоставленный шрифт
+assets/factions/ - значки фракций
+assets/abilities/ - 42 значка способностей

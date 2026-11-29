@@ -1,0 +1,749 @@
+ @font-face{font-family:Gwent;src:url("assets/fonts/gwent_extrabold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}\n:root{--gold:#e8b84f;--gold-bright:#ffd66d;--gold-dark:#80501c;--cream:#f4e6c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);background:#03100e url("assets/backgrounds/site-background.png") center top/720px auto repeat;font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.hero{width:100%;line-height:0;background:#03100e;position:relative}
+.hero-banner{width:100%;height:auto;display:block}
+.platform-links{position:relative;z-index:2;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:14px;width:min(690px,62%);height:78px;min-height:78px;padding:0;margin:0;background:transparent}
+.platform-links a{display:flex;flex:0 0 64px;width:64px;height:64px;min-width:64px;align-items:center;justify-content:center;transition:transform .16s,filter .16s}
+.platform-links a:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.platform-links img{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.content-panel{width:100%;margin:0 auto 0;padding:clamp(22px,3vw,42px) max(24px,calc((100% - 1500px)/2));background:#06231d url("assets/backgrounds/main-content-background.png") center top/cover repeat-y;border:0;outline:0;box-shadow:none;position:relative}
+.content-panel:before{content:"";position:absolute;inset:7px;border:1px solid #bd8b3b55;pointer-events:none}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:0 10px 22px;min-height:84px}
+h1{margin:0;color:#ffd66d!important;font-size:clamp(30px,4vw,48px);line-height:1.08;text-shadow:0 2px 4px #000}
+.subtitle{margin:9px 0 0;color:#e1d6c1;font:15px Arial,sans-serif}
+.search-box{width:min(360px,100%);height:45px;border:1px solid #b78c4b;border-radius:7px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#020b0a99;box-shadow:inset 0 0 12px #000}
+.search-box span{color:#e8b84f!important;font:28px Arial,sans-serif;line-height:1}
+.search-box input{width:100%;color:white;background:transparent;border:0;outline:0;font:15px Arial,sans-serif}
+.search-box input::placeholder{color:#c2b9a7}
+.filters{border-top:1px solid #956b31;border-bottom:1px solid #956b31;padding:15px 0 17px}
+.faction-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.faction-filter{min-height:112px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#f2e8d4;background:linear-gradient(145deg,#061713,#020b0a);border:1px solid #9d7134;border-radius:8px;cursor:pointer;font:13px Arial,sans-serif;text-align:center;transition:.18s ease}
+.faction-filter img{width:42px;height:42px;object-fit:contain}
+.filter-count{font:12px Arial,sans-serif;color:var(--gold-bright);font-weight:normal}
+.faction-filter:hover,.faction-filter.selected{color:#171006;background:linear-gradient(145deg,#ffdf7d,#c88b2b);border-color:#ffe39a;box-shadow:0 0 13px #f0b63b99}
+.faction-filter.selected .filter-count,.faction-filter:hover .filter-count{color:#211605}
+.ability-section{margin-top:17px}
+.ability-heading{color:#e7d5ad;font:14px Arial,sans-serif;margin-bottom:12px}
+.ability-filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.ability-filter{min-width:0;min-height:76px;padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e7d8bc;border:1px solid #8f713f;background:#071411;border-radius:6px;cursor:pointer;font:12px Arial,sans-serif;text-align:center}
+.ability-filter img{width:39px;height:39px;object-fit:contain}
+.ability-filter:hover,.ability-filter.selected{color:#1a1004;background:linear-gradient(#ffe18a,#c99035);border-color:#ffdc7a}
+.ability-filter .filter-count{color:var(--gold-bright)}
+.ability-filter.selected .filter-count,.ability-filter:hover .filter-count{color:#211605}
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:17px 5px 13px;font:15px Arial,sans-serif}
+.results-bar p{margin:0}
+.results-bar strong{color:var(--gold-bright)}
+.results-bar label{display:flex;align-items:center;gap:10px;color:#e7d8bc}
+.results-bar select{color:#f5e7c8;background:#061411;border:1px solid #9e7b45;border-radius:5px;padding:7px 12px}
+.deck-list{display:grid;gap:15px;min-height:160px}
+.empty-state{grid-column:1 / -1;width:min(520px,calc(100% - 40px));box-sizing:border-box;justify-self:center;align-self:start;margin:0 auto;padding:42px 20px;text-align:center;color:#d6c39f;font:16px Arial,sans-serif;border:1px dashed #956b31;background:rgba(2,11,10,.35)}
+.empty-state h2{margin:0 0 10px;color:var(--gold-bright);font:24px Georgia,serif}
+.empty-state p{margin:0;line-height:1.5}
+.site-footer{margin-top:28px;padding-top:17px;border-top:1px solid #956b31;text-align:center;color:#bcae91;font:13px Arial,sans-serif}
+@media(max-width:1000px){.faction-grid,.ability-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.platform-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 12px 14px}.platform-links a{width:100%}.content-panel{width:calc(100% - 16px);padding:18px 12px;margin-bottom:20px}.section-heading{align-items:stretch;flex-direction:column;margin:0 3px 18px;gap:15px}h1{font-size:31px}.subtitle{font-size:12px}.search-box{width:100%}.faction-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.faction-filter{min-height:88px;font-size:11px;padding:6px 3px}.faction-filter img{width:34px;height:34px}.ability-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ability-filter{min-height:70px;font-size:11px}.ability-filter img{width:34px;height:34px}.results-bar{align-items:flex-start;flex-direction:column;font-size:13px}}
+
+/* Обновлённые фильтры: шрифт Gwent, крупные эмблемы и читаемые счётчики. */
+.faction-filter,.ability-filter{font-family:Gwent,Georgia,serif;font-size:clamp(14px,1vw,18px);line-height:1.15}
+.faction-filter{position:relative;min-height:132px;padding:12px 8px 29px;gap:7px}
+.faction-filter img{width:clamp(54px,4.4vw,76px);height:clamp(54px,4.4vw,76px)}
+.ability-filter{position:relative;min-height:116px;padding:10px 8px 28px;gap:6px}
+.ability-filter img{width:clamp(48px,3.8vw,66px);height:clamp(48px,3.8vw,66px)}
+.filter-count.badge{position:absolute;right:9px;bottom:7px;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#ffeaa0 0,#e6ad36 58%,#a96712 100%);border:1px solid #ffdc79;box-shadow:0 1px 4px #000b;color:#241503!important;font:800 16px/1 Arial,sans-serif}
+.faction-filter.selected img,.faction-filter:hover img,.ability-filter.selected img,.ability-filter:hover img{filter:brightness(.34) sepia(1) saturate(.9) contrast(1.2)}
+.faction-filter.selected,.faction-filter:hover,.ability-filter.selected,.ability-filter:hover{color:#211605}
+.ability-filter .filter-count:not(.badge){font:800 15px/1 Arial,sans-serif;color:var(--gold-bright)}
+.ability-filter.selected .filter-count:not(.badge),.ability-filter:hover .filter-count:not(.badge){color:#211605}
+@media(max-width:650px){
+ .platform-links{position:relative;top:auto;left:auto;width:100%;max-width:100%;height:58px;gap:4px}
+ .platform-links a{height:100%}
+ .faction-filter{min-height:108px;padding-bottom:27px;font-size:12px}
+ .faction-filter img{width:42px;height:42px}
+ .ability-filter{min-height:98px;padding-bottom:27px;font-size:12px}
+ .ability-filter img{width:40px;height:40px}
+}
+
+/* Final visual adjustments requested by the author. */
+.ability-filter{min-height:132px;padding-top:7px}
+.ability-filter img{width:clamp(66px,5.3vw,88px);height:clamp(66px,5.3vw,88px)}
+@media(max-width:650px){.ability-filter{min-height:112px}.ability-filter img{width:54px;height:54px}}
+@media(max-width:650px){.content-panel{width:100%;padding:18px 12px;margin:0}}
+
+@media(max-width:650px){
+ .section-heading{align-items:stretch;flex-direction:column;gap:12px}
+ .platform-links{width:100%;height:64px}
+ .search-box{width:100%}
+}
+
+/* Единая текстура кнопок и выверенные размеры фильтров. */
+.faction-filter{
+  min-height:88px;
+  height:88px;
+  padding:6px 5px 18px;
+  gap:3px;
+  background:#061b17 url("assets/backgrounds/button-background.png") center/cover no-repeat;
+  position:relative;
+  overflow:visible;
+}
+.faction-filter img{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  object-fit:contain;
+}
+.faction-filter > span{
+  line-height:1.05;
+  max-width:100%;
+}
+.faction-filter .filter-count.badge{
+  right:7px;
+  bottom:5px;
+}
+.ability-filter{
+  box-sizing:border-box;
+  height:132px;
+  min-height:132px;
+  padding:8px 7px 25px;
+  gap:5px;
+  background:#061b17 url("assets/backgrounds/button-background.png") center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:visible;
+}
+.ability-filter img{
+  width:66px;
+  height:66px;
+  min-height:66px;
+  flex:0 0 66px;
+  object-fit:contain;
+}
+.ability-filter > span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:2.2em;
+  max-height:2.2em;
+  line-height:1.1;
+  overflow:hidden;
+  text-align:center;
+}
+.ability-filter .filter-count.badge{
+  right:7px;
+  bottom:5px;
+}
+.faction-filter:hover,.faction-filter.selected,
+.ability-filter:hover,.ability-filter.selected{
+  background-image:linear-gradient(145deg,rgba(255,224,139,.96),rgba(201,144,53,.96)),url("assets/backgrounds/button-background.png");
+  background-blend-mode:normal;
+}
+.results-bar p{display:none!important}
+.results-bar{justify-content:flex-end}
+@media(max-width:1000px){
+  .faction-filter{height:88px;min-height:88px}
+  .ability-filter{height:132px;min-height:132px}
+}
+@media(max-width:650px){
+  .section-heading{align-items:stretch;flex-direction:column;gap:12px}
+  .platform-links{width:100%;height:64px;gap:4px}
+  .search-box{width:100%}
+  .faction-filter{height:84px;min-height:84px}
+  .ability-filter{height:124px;min-height:124px}
+  .ability-filter img{width:58px;height:58px;min-height:58px;flex-basis:58px}
+}
+
+@media(max-width:650px){
+ .platform-links{width:100%;height:58px;min-height:58px;gap:clamp(3px,1.2vw,8px);justify-content:space-between;flex-wrap:nowrap}
+ .platform-links a,.platform-links img{width:clamp(36px,8vw,52px);height:clamp(36px,8vw,52px);min-width:clamp(36px,8vw,52px);flex-basis:clamp(36px,8vw,52px)}
+}
+
+
+/* Точечные правки по разметке пользователя: счётчики слева сверху, компактные способности. */
+.faction-filter .filter-count.badge,
+.ability-filter .filter-count.badge{
+  top:5px;
+  left:7px;
+  right:auto;
+  bottom:auto;
+}
+.ability-filter{
+  height:108px;
+  min-height:108px;
+  padding:5px 7px 3px;
+  gap:4px;
+}
+.ability-filter img{
+  width:54px;
+  height:54px;
+  min-height:54px;
+  flex:0 0 54px;
+}
+.ability-filter > span{
+  min-height:2.2em;
+  max-height:2.2em;
+  line-height:1.1;
+}
+@media(max-width:1000px){
+  .ability-filter{height:108px;min-height:108px}
+}
+@media(max-width:650px){
+  .ability-filter{height:108px;min-height:108px;padding:5px 6px 3px}
+  .ability-filter img{width:50px;height:50px;min-height:50px;flex-basis:50px}
+}
+
+
+/* Эталонный блок колоды. Изменять только по отдельному согласованию. */
+.deck-list{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+}
+@media(max-width:1050px){
+  .deck-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.deck-card{
+  min-width:0;
+  overflow:hidden;
+  border:2px solid #b8893d;
+  border-radius:8px;
+  background:linear-gradient(145deg,rgba(13,37,30,.98),rgba(2,12,10,.98));
+  box-shadow:0 3px 12px #0009,inset 0 0 0 1px #f4d17a33;
+}
+.deck-preview-toggle{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:#020806;
+  cursor:pointer;
+  line-height:0;
+}
+.deck-preview{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  transition:filter .18s ease;
+}
+.deck-preview-toggle:hover .deck-preview{filter:brightness(1.08)}
+.deck-details{padding:13px 15px 11px}
+.deck-title{
+  margin:0 0 10px;
+  color:#ffda78;
+  font:800 clamp(19px,1.5vw,25px)/1.2 Gwent,Georgia,serif;
+  text-shadow:0 2px 3px #000;
+}
+.deck-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:13px;
+}
+.deck-meta-item{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 9px;
+  border:1px solid #8e6a36;
+  border-radius:4px;
+  color:#f0dfb8;
+  background:#071713 url("assets/backgrounds/button-background.png") center/cover;
+  font:13px Arial,sans-serif;
+}
+.deck-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  border-top:1px solid rgba(184,137,48,.72);
+  padding-top:9px;
+  margin-top:0;
+}
+.deck-action-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:calc(50% - 5px);
+  transition:filter .16s ease,transform .16s ease;
+}
+.deck-action-link:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.deck-action-link img{
+  display:block;
+  width:100%;
+  max-width:205px;
+  height:auto;
+  object-fit:contain;
+}
+.deck-updated{
+  margin:11px 0 0;
+  padding-top:8px;
+  border-top:1px solid #8e6a3655;
+  color:#bcae91;
+  font:12px Arial,sans-serif;
+}
+.deck-full-image-wrap{
+  padding:10px;
+  border-top:1px solid #b8893d;
+  background:#050b09;
+}
+.deck-full-image-wrap[hidden]{display:none}
+.deck-full-image{
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid #8d6a36;
+}
+@media(max-width:650px){
+  .deck-list{grid-template-columns:1fr}
+  .deck-details{padding:11px}
+  .deck-title{font-size:20px}
+  .deck-action-link{max-width:calc(50% - 5px)}
+}
+
+
+/* Утверждённая карточка v12 остаётся без изменений. */
+
+/* Фильтры: слегка выпуклая поверхность и анимированное свечение рамки при наведении. */
+.faction-filter,
+.ability-filter{
+  position:relative;
+  isolation:isolate;
+  border:1px solid #98723d;
+  background:
+    linear-gradient(145deg,rgba(39,77,64,.58),rgba(8,34,28,.76) 58%,rgba(3,22,18,.9)),
+    url("assets/backgrounds/button-background.png") center/cover no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255,230,164,.16),
+    inset 0 -5px 10px rgba(0,0,0,.24),
+    0 2px 5px rgba(0,0,0,.3);
+  transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.faction-filter::after,
+.ability-filter::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:2;
+  border:1px solid rgba(255,210,105,0);
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+}
+@keyframes filterFramePulse{
+  0%,100%{
+    border-color:rgba(255,202,91,.58);
+    box-shadow:0 0 4px rgba(255,190,67,.35),inset 0 0 3px rgba(255,218,125,.18);
+  }
+  50%{
+    border-color:rgba(255,232,158,1);
+    box-shadow:0 0 8px rgba(255,190,67,.85),0 0 17px rgba(255,174,42,.42),inset 0 0 7px rgba(255,218,125,.34);
+  }
+}
+.faction-filter:not(.selected):hover,
+.ability-filter:not(.selected):hover{
+  color:#f8e6bf;
+  background:
+    linear-gradient(145deg,rgba(53,91,76,.62),rgba(12,43,35,.78) 58%,rgba(4,26,21,.92)),
+    url("assets/backgrounds/button-background.png") center/cover no-repeat;
+  border-color:#d6a64c;
+  box-shadow:inset 0 1px 0 rgba(255,230,164,.22),0 0 10px rgba(0,0,0,.42);
+}
+.faction-filter:not(.selected):hover::after,
+.ability-filter:not(.selected):hover::after{
+  opacity:1;
+  animation:filterFramePulse 1.5s ease-in-out infinite;
+}
+.faction-filter:not(.selected):hover img,
+.ability-filter:not(.selected):hover img{
+  filter:drop-shadow(0 0 4px rgba(255,193,70,.55));
+}
+.faction-filter.selected,
+.ability-filter.selected{
+  background:
+    linear-gradient(145deg,rgba(255,224,139,.96),rgba(201,144,53,.96)),
+    url("assets/backgrounds/button-background.png") center/cover no-repeat;
+  box-shadow:0 0 12px rgba(232,178,65,.35),inset 0 1px 0 rgba(255,255,220,.45);
+}
+.faction-filter.selected::after,
+.ability-filter.selected::after{display:none}
+
+/* Просмотр полной колоды поверх страницы. */
+.deck-card{cursor:pointer}
+.deck-card a{position:relative;z-index:3}
+.deck-modal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s ease,visibility .2s ease;
+}
+.deck-modal.is-open{opacity:1;visibility:visible}
+.deck-modal-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.78);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.deck-modal-dialog{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  max-width:98vw;
+  max-height:98vh;
+  max-height:98dvh;
+  padding:5px;
+  border:2px solid #c99a45;
+  background:rgba(3,18,14,.96);
+  box-shadow:0 12px 50px #000c,0 0 18px #d6a64b44;
+  transform:scale(.97);
+  transition:transform .2s ease;
+}
+.deck-modal.is-open .deck-modal-dialog{transform:scale(1)}
+.deck-modal-image{
+  display:block;
+  max-width:96vw;
+  max-height:calc(98vh - 30px);
+  max-height:calc(98dvh - 30px);
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+.deck-modal-close{
+  position:absolute;
+  top:-17px;
+  right:-17px;
+  z-index:2;
+  width:36px;
+  height:36px;
+  border:2px solid #f3cb66;
+  border-radius:50%;
+  color:#ffe09a;
+  background:#24170a;
+  font:28px/28px Arial,sans-serif;
+  cursor:pointer;
+  box-shadow:0 2px 8px #000b;
+}
+
+/* Фильтры: при выборе не меняем фон и не заливаем кнопку золотым.
+   Остаётся только постоянная подсветка рамки; наведение не мигает. */
+.faction-filter,
+.ability-filter{
+  color:#f2e8d4 !important;
+}
+.faction-filter:hover,
+.ability-filter:hover{
+  color:#f2e8d4 !important;
+  border-color:#f0c66b !important;
+  box-shadow:
+    0 0 6px rgba(255,190,67,.34),
+    inset 0 0 2px rgba(255,218,125,.12) !important;
+  animation:none !important;
+}
+.faction-filter:hover img,
+.ability-filter:hover img,
+.faction-filter.selected img,
+.ability-filter.selected img{
+  filter:drop-shadow(0 0 5px rgba(255,193,70,.85)) !important;
+}
+.faction-filter:hover .count,
+.ability-filter:hover .count,
+.faction-filter:hover .filter-count,
+.ability-filter:hover .filter-count{
+  filter:none !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+}
+.faction-filter.selected,
+.ability-filter.selected{
+  color:#f2e8d4 !important;
+  background:inherit !important;
+  border-color:#ffe39a !important;
+  box-shadow:
+    0 0 5px rgba(255,190,67,.7),
+    0 0 13px rgba(240,182,59,.42) !important;
+  animation:none !important;
+}
+.faction-filter.selected::before,
+.ability-filter.selected::before{
+  background:transparent !important;
+}
+.faction-filter.selected::after,
+.ability-filter.selected::after{
+  animation:none !important;
+}
+.faction-filter.selected span,
+.ability-filter.selected span,
+.faction-filter.selected b,
+.ability-filter.selected b{
+  color:#f2e8d4 !important;
+}
+
+
+/* Счётчик полностью независим от состояний кнопки.
+   Возвращаем исходный золотой круг и тёмную цифру, как в базовом дизайне. */
+.faction-filter > .filter-count.badge,
+.ability-filter > .filter-count.badge{
+  position:absolute !important;
+  right:9px !important;
+  bottom:7px !important;
+  width:27px !important;
+  height:27px !important;
+  min-width:27px !important;
+  min-height:27px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:50% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:radial-gradient(circle at 35% 28%,#ffeaa0 0,#e6ad36 58%,#a96712 100%) !important;
+  border:1px solid #ffdc79 !important;
+  box-shadow:0 1px 4px #000b !important;
+  color:#241503 !important;
+  -webkit-text-fill-color:#241503 !important;
+  font:800 16px/1 Arial,sans-serif !important;
+  text-shadow:none !important;
+  filter:none !important;
+  opacity:1 !important;
+  transition:none !important;
+  animation:none !important;
+  z-index:3 !important;
+  transform:none !important;
+}
+.faction-filter:hover > .filter-count.badge,
+.faction-filter.selected > .filter-count.badge,
+.ability-filter:hover > .filter-count.badge,
+.ability-filter.selected > .filter-count.badge{
+  background:radial-gradient(circle at 35% 28%,#ffeaa0 0,#e6ad36 58%,#a96712 100%) !important;
+  border:1px solid #ffdc79 !important;
+  box-shadow:0 1px 4px #000b !important;
+  color:#241503 !important;
+  -webkit-text-fill-color:#241503 !important;
+  filter:none !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  transform:none !important;
+}
+
+/* Кнопка меняет только рамку: счётчик и его золотой круг не участвуют. */
+.faction-filter:hover,
+.ability-filter:hover{
+  color:#f2e8d4 !important;
+  background:inherit !important;
+  border-color:#f0c66b !important;
+  box-shadow:0 0 7px rgba(255,190,67,.38),inset 0 0 2px rgba(255,218,125,.12) !important;
+  animation:none !important;
+  transition:none !important;
+}
+.faction-filter.selected,
+.ability-filter.selected{
+  color:#f2e8d4 !important;
+  background:inherit !important;
+  border-color:#ffe39a !important;
+  box-shadow:0 0 7px rgba(255,190,67,.42),0 0 13px rgba(240,182,59,.2) !important;
+  animation:none !important;
+  transition:none !important;
+}
+.faction-filter:hover img,
+.ability-filter:hover img,
+.faction-filter.selected img,
+.ability-filter.selected img{
+  filter:drop-shadow(0 0 5px rgba(255,193,70,.85)) !important;
+}
+
+
+/* FINAL FIX: отключаем старую анимацию filterFramePulse на hover-псевдоэлементе.
+   Рамка остаётся видимой и светится ровно, без мерцания. */
+.faction-filter:not(.selected):hover::after,
+.ability-filter:not(.selected):hover::after,
+.faction-filter:hover::after,
+.ability-filter:hover::after{
+  opacity:1 !important;
+  animation:none !important;
+  transition:none !important;
+  border-color:rgba(255,220,135,.9) !important;
+  box-shadow:0 0 7px rgba(255,190,67,.38),inset 0 0 2px rgba(255,218,125,.12) !important;
+}
+.faction-filter:hover,
+.ability-filter:hover,
+.faction-filter.selected,
+.ability-filter.selected{
+  animation:none !important;
+  transition:none !important;
+}
+
+
+/* Заголовок в свободном пространстве между площадками и поиском. */
+
+
+
+/* Заголовок «Мои Колоды»: используем встроенный фирменный Gwent ExtraBold. */
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.section-heading .platform-links{
+  width:auto;
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+}
+.section-heading .platform-links .nav-title{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  pointer-events:none;
+}
+.section-heading .platform-links .nav-title img{
+  display:block;
+  width:min(100%, 430px);
+  max-height:118px;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.72));
+}
+.section-heading .search-box{
+  flex:0 0 min(360px,36%);
+  width:min(360px,36%);
+}
+@media(max-width:650px){
+  .section-heading{
+    align-items:stretch;
+    flex-direction:column;
+    gap:12px;
+  }
+  .section-heading .platform-links{
+    width:100%;
+    flex:0 0 auto;
+    position:relative;
+  }
+  .section-heading .platform-links .nav-title{
+    grid-column:auto;
+    padding:0 4px;
+    font-size:clamp(19px,5vw,25px);
+  }
+  .section-heading .search-box{
+    flex:0 0 45px;
+    width:100%;
+  }
+}
+
+
+@media(max-width:650px){
+  .section-heading .platform-links .nav-title img{
+    width:min(100%, 330px);
+    max-height:92px;
+  }
+}
+
+
+/* v35: утверждённая новая компоновка блока гайда. Превью не изменяется. */
+.deck-details{
+  padding:13px 15px 11px;
+}
+.deck-title-row{
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) 52px;
+  align-items:center;
+  justify-items:center;
+  gap:12px;
+  margin:0 0 7px;
+}
+.deck-title-row .deck-title{
+  width:100%;
+  margin:0;
+  text-align:center;
+  font-size:clamp(25px,2vw,34px);
+}
+.deck-identity-icon{
+  display:block;
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.8));
+}
+.deck-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  border-top:1px solid rgba(184,137,48,.72);
+  padding-top:13px;
+  margin-top:2px;
+}
+.deck-action-link{
+  max-width:calc(50% - 7px);
+}
+.deck-updated{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:9px 0 0;
+  padding-top:9px;
+  border-top:1px solid rgba(184,137,48,.72);
+  font-size:16px;
+  line-height:1.25;
+  text-align:left;
+}
+.deck-updated-date,
+.deck-inside-label{
+  font-size:16px;
+  line-height:1.25;
+}
+.deck-inside-label{
+  color:#d7b45e;
+  text-align:right;
+  white-space:nowrap;
+}
+@media(max-width:650px){
+  .deck-title-row{
+    grid-template-columns:38px minmax(0,1fr) 38px;
+    gap:7px;
+  }
+  .deck-title-row .deck-title{
+    font-size:22px;
+  }
+  .deck-identity-icon{
+    width:48px;
+    height:48px;
+  }
+  .deck-updated{
+    font-size:20px;
+  }
+  .deck-click-hint{
+    font-size:11px;
+  }
+  .deck-actions{
+    gap:8px;
+  }
+}
+
+@media(max-height:600px){
+  .deck-modal{padding:4px}
+  .deck-modal-dialog{max-height:99vh;max-height:99dvh;padding:3px}
+  .deck-modal-image{max-height:calc(99vh - 20px);max-height:calc(99dvh - 20px);max-width:98vw}
+}
