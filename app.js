@@ -285,6 +285,17 @@ const decks = [
     importUrl: "https://www.playgwent.com/ru/decks/guides/408382",
     videoUrl: "https://youtu.be/NNWCRtBlEs0",
     updatedAt: "2026-10-17"
+  },
+  {
+    id: "travel-shop",
+    name: "Путешествие Лавка",
+    faction: "Нильфгаард",
+    ability: "Двойная игра",
+    preview: "assets/decks/previews-webp/travel-shop.webp",
+    fullImage: "assets/decks/full/travel-shop.png",
+    importUrl: "https://www.playgwent.com/ru/decks/guides/409063",
+    videoUrl: "https://youtu.be/CKtdIFvznJc",
+    updatedAt: "2026-12-02"
   }
 ]
 const factionContainer = document.getElementById("faction-filters");
