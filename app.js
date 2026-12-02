@@ -292,7 +292,7 @@ const decks = [
     faction: "Нильфгаард",
     ability: "Двойная игра",
     preview: "assets/decks/previews-webp/travel-shop.webp",
-    fullImage: "assets/decks/full/travel-shop.png",
+    fullImage: "assets/decks/full-webp/travel-shop.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/409063",
     videoUrl: "https://youtu.be/CKtdIFvznJc",
     updatedAt: "2026-12-02"
