@@ -82,8 +82,8 @@ const decks = [
     name: "Слёзы Шьееназ",
     faction: "Скеллиге",
     ability: "Гнев моря",
-    preview: "assets/decks/previews-webp/tears-of-shieenaz.webp",
-    fullImage: "assets/decks/full/tears-of-shieenaz.png",
+    preview: "assets/decks/previews-webp/tears-of-shieenaz-20261205.webp",
+    fullImage: "assets/decks/full-webp/tears-of-shieenaz-20261205.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405740",
     videoUrl: "https://youtu.be/MrqGGcQZSYw",
     updatedAt: "2026-05-05"
