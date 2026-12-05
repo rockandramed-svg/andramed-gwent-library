@@ -93,7 +93,7 @@ const decks = [
     name: "Гниды и Вши",
     faction: "Чудовища",
     ability: "Стая главоглазов",
-    preview: "assets/decks/previews-webp/nits-and-lice.webp",
+    preview: "assets/decks/previews-webp/nits-and-lice.webp?v=preview-20261205",
     fullImage: "assets/decks/full/nits-and-lice.png",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405868",
     videoUrl: "https://youtu.be/UJJF8yVYg5U",
