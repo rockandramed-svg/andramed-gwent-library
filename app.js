@@ -94,7 +94,7 @@ const decks = [
     faction: "Чудовища",
     ability: "Стая главоглазов",
     preview: "assets/decks/previews-webp/nits-and-lice.webp?v=preview-20261205",
-    fullImage: "assets/decks/full/nits-and-lice.png",
+    fullImage: "assets/decks/full-webp/nits-and-lice-deck.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405868",
     videoUrl: "https://youtu.be/UJJF8yVYg5U",
     updatedAt: "2026-05-14"
