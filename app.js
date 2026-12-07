@@ -27,10 +27,10 @@ const decks = [
     faction: "Нильфгаард",
     ability: "Порабощение",
     preview: "assets/decks/previews-webp/yennifer-ambush.webp",
-    fullImage: "assets/decks/full/yennifer-ambush.png",
+    fullImage: "assets/decks/full-webp/yennifer-ambush-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/404847",
     videoUrl: "https://youtu.be/XICcq1o-L4A",
-    updatedAt: "2026-03-12"
+    updatedAt: "2026-12-08"
   },
   {
     id: "graceful-siege",
@@ -60,10 +60,10 @@ const decks = [
     faction: "Скеллиге",
     ability: "Ярость отцеубийцы",
     preview: "assets/decks/previews-webp/vampire-islands.webp",
-    fullImage: "assets/decks/full/vampire-islands.png",
+    fullImage: "assets/decks/full-webp/vampire-islands-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405199",
     videoUrl: "https://youtu.be/B072XzY-3Y8",
-    updatedAt: "2026-04-06"
+    updatedAt: "2026-12-08"
   },
   {
     id: "you-shall-not-pass",
@@ -83,10 +83,10 @@ const decks = [
     faction: "Скеллиге",
     ability: "Гнев моря",
     preview: "assets/decks/previews-webp/tears-of-shieenaz-20261205.webp",
-    fullImage: "assets/decks/full-webp/tears-of-shieenaz-20261205.webp",
+    fullImage: "assets/decks/full-webp/tears-of-shieenaz-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405740",
     videoUrl: "https://youtu.be/MrqGGcQZSYw",
-    updatedAt: "2026-05-05"
+    updatedAt: "2026-12-08"
   },
   {
     id: "nits-and-lice",
@@ -94,10 +94,10 @@ const decks = [
     faction: "Чудовища",
     ability: "Стая главоглазов",
     preview: "assets/decks/previews-webp/nits-and-lice.webp?v=preview-20261205",
-    fullImage: "assets/decks/full-webp/nits-and-lice-deck.webp",
+    fullImage: "assets/decks/full-webp/nits-and-lice-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/405868",
     videoUrl: "https://youtu.be/UJJF8yVYg5U",
-    updatedAt: "2026-05-14"
+    updatedAt: "2026-12-08"
   },
   {
     id: "wounded-warrior",
@@ -105,10 +105,10 @@ const decks = [
     faction: "Скеллиге",
     ability: "Ярость отцеубийцы",
     preview: "assets/decks/previews-webp/wounded-warrior.webp",
-    fullImage: "assets/decks/full/wounded-warrior.png",
+    fullImage: "assets/decks/full-webp/wounded-warrior-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/406080",
     videoUrl: "https://youtu.be/3HKrJ9btagc",
-    updatedAt: "2026-05-30"
+    updatedAt: "2026-12-08"
   },
   {
     id: "immortals",
@@ -138,10 +138,10 @@ const decks = [
     faction: "Королевства Севера",
     ability: "Маневр",
     preview: "assets/decks/previews-webp/witcher-war.webp",
-    fullImage: "assets/decks/full/witcher-war.png",
+    fullImage: "assets/decks/full-webp/witcher-war-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/406909",
     videoUrl: "https://youtu.be/_qBowtk898Q",
-    updatedAt: "2026-07-17"
+    updatedAt: "2026-12-08"
   },
   {
     id: "witcher-on-guard",
@@ -171,10 +171,10 @@ const decks = [
     faction: "Нильфгаард",
     ability: "Туссентское гостеприимство",
     preview: "assets/decks/previews-webp/stolen-power.webp",
-    fullImage: "assets/decks/full/stolen-power.png",
+    fullImage: "assets/decks/full-webp/stolen-power-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/407342",
     videoUrl: "https://youtu.be/FyK3p8Pma6Q",
-    updatedAt: "2026-08-09"
+    updatedAt: "2026-12-08"
   },
   {
     id: "scent-of-slavery",
@@ -226,10 +226,10 @@ const decks = [
     faction: "Скоя'таэли",
     ability: "Бодрость",
     preview: "assets/decks/previews-webp/vysokie-elfy.webp",
-    fullImage: "assets/decks/full/vysokie-elfy.png",
+    fullImage: "assets/decks/full-webp/vysokie-elfy-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/408524",
     videoUrl: "https://youtu.be/V-5xieXFQKg",
-    updatedAt: "2026-10-26"
+    updatedAt: "2026-12-08"
   },
   {
     id: "chudovishchnaya-sila",
@@ -270,10 +270,10 @@ const decks = [
     faction: "Королевства Севера",
     ability: "Маневр",
     preview: "assets/decks/previews-webp/vedmachya-sila.webp",
-    fullImage: "assets/decks/full/vedmachya-sila.png",
+    fullImage: "assets/decks/full-webp/vedmachya-sila-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/408967",
     videoUrl: "https://youtu.be/dZkk4Ar7myQ",
-    updatedAt: "2026-11-25"
+    updatedAt: "2026-12-08"
   },
   {
     id: "severskiy-alyans",
@@ -281,10 +281,10 @@ const decks = [
     faction: "Королевства Севера",
     ability: "Маневр",
     preview: "assets/decks/previews-webp/severskiy-alyans.webp",
-    fullImage: "assets/decks/full/severskiy-alyans.png",
+    fullImage: "assets/decks/full-webp/severskiy-alyans-20261208.webp",
     importUrl: "https://www.playgwent.com/ru/decks/guides/408382",
     videoUrl: "https://youtu.be/NNWCRtBlEs0",
-    updatedAt: "2026-10-17"
+    updatedAt: "2026-12-08"
   },
   {
     id: "travel-shop",
@@ -350,6 +350,8 @@ function render(){
   });
   if(state.sort === "name") visible.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
   else visible.sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
+  const pinnedIndex = visible.findIndex(deck => deck.id === "yennifer-ambush");
+  if (pinnedIndex > 0) visible.unshift(...visible.splice(pinnedIndex, 1));
   deckCount.textContent = decks.length;
   foundCount.textContent = visible.length;
   emptyState.hidden = visible.length > 0;
