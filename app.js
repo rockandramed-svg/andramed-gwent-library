@@ -296,6 +296,17 @@ const decks = [
     importUrl: "https://www.playgwent.com/ru/decks/guides/409063",
     videoUrl: "https://youtu.be/CKtdIFvznJc",
     updatedAt: "2026-12-02"
+  },
+  {
+    id: "vildkaarls-svalbloda",
+    name: "Вильдкаарлы Свальблода",
+    faction: "Скеллиге",
+    ability: "Боевой транс",
+    preview: "assets/decks/previews-webp/vildkaarls-svalbloda.webp",
+    fullImage: "assets/decks/full-webp/vildkaarls-svalbloda.webp",
+    importUrl: "https://www.playgwent.com/ru/decks/guides/409196",
+    videoUrl: "https://youtu.be/AN0srgg8RKY",
+    updatedAt: "2026-12-11"
   }
 ]
 const factionContainer = document.getElementById("faction-filters");
