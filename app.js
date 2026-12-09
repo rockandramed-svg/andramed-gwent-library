@@ -361,8 +361,6 @@ function render(){
   });
   if(state.sort === "name") visible.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
   else visible.sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
-  const pinnedIndex = visible.findIndex(deck => deck.id === "yennifer-ambush");
-  if (pinnedIndex > 0) visible.unshift(...visible.splice(pinnedIndex, 1));
   deckCount.textContent = decks.length;
   foundCount.textContent = visible.length;
   emptyState.hidden = visible.length > 0;
