@@ -22,6 +22,17 @@ const factionData = [
 const state = { faction:"all", ability:"all", query:"", sort:"newest" };
 const decks = [
   {
+    id: "sila-v-kuche",
+    name: "Сила в Куче",
+    faction: "Королевства Севера",
+    ability: "Побуждение к действию",
+    preview: "assets/decks/previews-webp/sila-v-kuche.webp",
+    fullImage: "assets/decks/full-webp/sila-v-kuche.webp",
+    importUrl: "https://www.playgwent.com/ru/decks/guides/409298",
+    videoUrl: "https://youtu.be/rB8wTva7b84",
+    updatedAt: "2026-12-16"
+  },
+  {
     id: "yennifer-ambush",
     name: "Власть Императора",
     faction: "Нильфгаард",
